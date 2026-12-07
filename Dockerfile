@@ -2,9 +2,11 @@
 # Production still ships via GitHub Pages (deploy.yml); this image is not used there yet.
 # The build step (image.yml) runs `npm run build` before `docker build`,
 # producing ./dist.
-# Pinned by digest so Dependabot proposes (and the routing test gates) base
-# image bumps; the :alpine tag is kept for readability.
-FROM nginxinc/nginx-unprivileged:alpine@sha256:a8d5564c3354241473c1e152d5dd3281ab4224edb61b23c291e0bfd9854687a1
+# Pinned by version and digest, so Dependabot proposes (and the routing test
+# gates) base image bumps. Since nginx 1.31.7 the image is published as
+# nginx/nginx-unprivileged; the old nginxinc/nginx-unprivileged name no longer
+# gets updates. See https://github.com/nginxinc/docker-nginx-unprivileged#readme
+FROM nginx/nginx-unprivileged:1.31.10-alpine@sha256:0b6e0a5899ea3f5f9cb08ffa346501ffce05bc2e7b88f45e1289386667eaaf97
 # Serve Astro's directory-style URLs for both /path and /path/ as a direct 200
 # (no redirect), so the container's internal :8080 never leaks into a Location
 # header behind a reverse proxy. See nginx/default.conf.
